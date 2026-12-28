@@ -1,45 +1,52 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Gift } from 'lucide-react';
 import { CATEGORIES } from '../data/mockData';
 import './Footer.css';
 
 const InstagramIcon = ({ size = 15 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
   </svg>
 );
 
 const FacebookIcon = ({ size = 15 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
   </svg>
 );
 
 const PinterestIcon = ({ size = 15 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="12" y1="5" x2="12" y2="19"/>
-    <line x1="5" y1="12" x2="19" y2="12"/>
+    <line x1="12" y1="5" x2="12" y2="19" />
+    <line x1="5" y1="12" x2="19" y2="12" />
   </svg>
 );
 
 const YoutubeIcon = ({ size = 15 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
-    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
   </svg>
 );
 
-export default function Footer({ onSelectCategory, onOpenCustomOrder }) {
+export default function Footer({
+  categories,
+  onSelectCategory,
+  onOpenCustomOrder,
+  onOpenAbout,
+  onOpenContact
+}) {
+  const catList = Array.isArray(categories) && categories.length > 0 ? categories : CATEGORIES;
+
   return (
     <footer className="footer-root-container">
       <div className="footer-main-section">
         <div className="footer-inner-container">
-          
           <div className="footer-columns-grid">
-            
-            {/* Brand Info - Centered on Mobile */}
+            {/* Brand Info */}
             <div className="footer-brand-col">
               <div className="footer-brand-title">
                 <span className="footer-brand-name">Jnapika</span>
@@ -76,13 +83,13 @@ export default function Footer({ onSelectCategory, onOpenCustomOrder }) {
               </ul>
             </div>
 
-            {/* CATEGORIES - Horizontal Inline Format on Mobile */}
+            {/* CATEGORIES */}
             <div className="footer-section-block">
               <h4 className="footer-col-title">CATEGORIES</h4>
               <ul className="footer-col-links inline-mobile categories-inline-list">
-                {CATEGORIES.map((cat) => (
-                  <li key={cat.id}>
-                    <button onClick={() => onSelectCategory(cat.id)}>
+                {catList.map((cat) => (
+                  <li key={cat.id || cat.slug}>
+                    <button onClick={() => onSelectCategory(cat.id || cat.slug)}>
                       {cat.name}
                     </button>
                   </li>
@@ -94,10 +101,9 @@ export default function Footer({ onSelectCategory, onOpenCustomOrder }) {
             <div className="footer-section-block">
               <h4 className="footer-col-title">HELP</h4>
               <ul className="footer-col-links inline-mobile">
-                <li><a href="#faqs">FAQs</a></li>
-                <li><a href="#shipping">Shipping</a></li>
-                <li><a href="#track">Track Order</a></li>
-                <li><a href="#contact">Contact Us</a></li>
+                <li><Link to="/track">Track Order</Link></li>
+                <li><button onClick={onOpenContact || undefined}>Contact Us</button></li>
+                <li><Link to="/admin/login">Admin Login</Link></li>
               </ul>
             </div>
 
@@ -105,18 +111,15 @@ export default function Footer({ onSelectCategory, onOpenCustomOrder }) {
             <div className="footer-section-block">
               <h4 className="footer-col-title">ABOUT</h4>
               <ul className="footer-col-links inline-mobile">
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#story">Our Story</a></li>
-                <li><a href="#privacy">Privacy</a></li>
+                <li><button onClick={onOpenAbout || undefined}>About Us</button></li>
+                <li><a href="#reviews">Customer Reviews</a></li>
               </ul>
             </div>
-
           </div>
 
           <div className="footer-bottom-copyright">
             © 2026 Jnapika. All rights reserved. Handcrafted with ♡ for memories.
           </div>
-
         </div>
       </div>
     </footer>

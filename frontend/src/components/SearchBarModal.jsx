@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, X, Sparkles, ArrowRight, ShoppingBag } from 'lucide-react';
-import { PRODUCTS, SEARCH_KEYWORDS } from '../data/mockData';
+import { Search, X, Sparkles, ShoppingBag } from 'lucide-react';
+import { SEARCH_KEYWORDS } from '../data/mockData';
 import './SearchBarModal.css';
 
-export default function SearchBarModal({ isOpen, onClose, onSelectProduct, onSelectKeyword }) {
+export default function SearchBarModal({ isOpen, onClose, products = [], onSelectProduct, onSelectKeyword }) {
   const [searchTerm, setSearchTerm] = useState('');
   const inputRef = useRef(null);
 
@@ -15,13 +15,17 @@ export default function SearchBarModal({ isOpen, onClose, onSelectProduct, onSel
 
   if (!isOpen) return null;
 
-  const filteredProducts = searchTerm.trim() === ''
-    ? []
-    : PRODUCTS.filter((p) =>
-        p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        p.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        p.description.toLowerCase().includes(searchTerm.toLowerCase())
-      );
+  const filteredProducts =
+    searchTerm.trim() === ''
+      ? []
+      : products.filter((p) => {
+          const q = searchTerm.toLowerCase();
+          return (
+            String(p.name || '').toLowerCase().includes(q) ||
+            String(p.category || p.categorySlug || '').toLowerCase().includes(q) ||
+            String(p.description || '').toLowerCase().includes(q)
+          );
+        });
 
   const handleKeywordClick = (keyword) => {
     setSearchTerm(keyword);
@@ -36,8 +40,6 @@ export default function SearchBarModal({ isOpen, onClose, onSelectProduct, onSel
   return (
     <div className="modal-overlay search-modal-overlay" onClick={onClose}>
       <div className="search-dialog-box" onClick={(e) => e.stopPropagation()}>
-        
-        {/* Search Input Bar */}
         <div className="search-input-header">
           <Search size={20} className="search-icon-magenta" />
           <input
@@ -58,7 +60,6 @@ export default function SearchBarModal({ isOpen, onClose, onSelectProduct, onSel
           </button>
         </div>
 
-        {/* Popular Keyword Chips */}
         <div className="search-keywords-section">
           <div className="search-keywords-label">
             <Sparkles size={14} color="#d95e68" />
@@ -77,7 +78,6 @@ export default function SearchBarModal({ isOpen, onClose, onSelectProduct, onSel
           </div>
         </div>
 
-        {/* Live Search Results List */}
         {searchTerm.trim() !== '' && (
           <div className="search-results-section">
             <h4 className="search-results-title">
@@ -113,7 +113,6 @@ export default function SearchBarModal({ isOpen, onClose, onSelectProduct, onSel
             )}
           </div>
         )}
-
       </div>
     </div>
   );

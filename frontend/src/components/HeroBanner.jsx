@@ -11,9 +11,7 @@ const HERO_CARDS = [
     id: 1,
     title: 'Explosion Surprise Box',
     desc: 'Multi-layer handmade surprise box with 20+ photo slots & hidden note pockets',
-    price: '₹1,149',
-    originalPrice: '₹1,499',
-    badge: '★ Bestseller',
+    badge: 'Bestseller',
     image: image1,
     category: 'birthdaybook'
   },
@@ -21,9 +19,7 @@ const HERO_CARDS = [
     id: 2,
     title: 'Custom Memory Frame',
     desc: 'Natural pine wood frame custom engraved with your favorite picture & quote',
-    price: '₹899',
-    originalPrice: '₹1,199',
-    badge: '🔥 Trending',
+    badge: 'Trending',
     image: image2,
     category: 'photoframe'
   },
@@ -31,9 +27,7 @@ const HERO_CARDS = [
     id: 3,
     title: 'Vintage Love Letters',
     desc: 'Hand-written customized scroll letters sealed with real stamp wax & dried roses',
-    price: '₹549',
-    originalPrice: '₹799',
-    badge: '✨ Handcrafted',
+    badge: 'Handcrafted',
     image: image3,
     category: 'vintageletters'
   },
@@ -41,9 +35,7 @@ const HERO_CARDS = [
     id: 4,
     title: 'Realistic Pencil Portrait',
     desc: 'Detailed pencil sketch drawn by expert artists from your submitted photograph',
-    price: '₹1,299',
-    originalPrice: '₹1,699',
-    badge: '💎 Premium',
+    badge: 'Premium',
     image: image4,
     category: 'pencilart'
   }
@@ -129,7 +121,7 @@ export default function HeroBanner({ onExploreClick, onCustomOrderClick }) {
             </h1>
 
             <p className="hero-subtitle">
-              Personalized gifts crafted with love for birthdays, weddings, anniversaries, and all of life's precious moments.
+              Customized gifts crafted with love for birthdays,friendship days,special and all of life's precious moments.
             </p>
 
             <div className="hero-buttons-row">
@@ -139,7 +131,7 @@ export default function HeroBanner({ onExploreClick, onCustomOrderClick }) {
               </button>
 
               <button onClick={onCustomOrderClick} className="btn-hero-outline">
-                Personalized Gifts
+                Custom Your Gifts
               </button>
             </div>
 

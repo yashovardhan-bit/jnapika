@@ -111,7 +111,7 @@ export default function Navbar({
             </div>
 
             <button onClick={onOpenCustomOrder} className="nav-link-item">
-              Personalized Gifts
+              Customized Gifts
             </button>
 
             {/* About Us Dialog Trigger */}
@@ -259,7 +259,7 @@ export default function Navbar({
                 className="sidebar-link-btn highlight-pink"
               >
                 <Sparkles size={18} />
-                <span>Personalized Gifts</span>
+                <span>Customized Gifts</span>
               </button>
 
               <button 

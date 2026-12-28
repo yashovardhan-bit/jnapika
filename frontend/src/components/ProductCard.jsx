@@ -30,12 +30,7 @@ export default function ProductCard({
           {product.name}
         </h3>
 
-        <div className="stars-rating-line">
-          {[...Array(5)].map((_, i) => (
-            <Star key={i} size={13} className="star-icon-filled" fill="#f5a623" color="#f5a623" />
-          ))}
-          <span style={{ marginLeft: '0.2rem' }}>({product.reviewsCount})</span>
-        </div>
+        
 
         <div className="card-price-row">
           <span className="price-bold-text">₹{product.price}</span>

@@ -9,10 +9,10 @@ const IS_PROD = NODE_ENV === "production";
 const CLIENT_ORIGINS = (
   process.env.CLIENT_ORIGINS ||
   process.env.CLIENT_URL ||
-  "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
+  "https://jnapika.vercel.app,http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
 )
   .split(",")
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
 const env = {
